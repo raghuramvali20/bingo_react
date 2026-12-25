@@ -7,7 +7,7 @@ export const createSocket = () => {
     playerId = details?.playerId;
   } catch {}
 
-  return io("http://192.169.17.101:3000", {
+  return io("http://localhost:3000", {
     transports: ["websocket"],
     reconnection: true,
     query: { playerId },

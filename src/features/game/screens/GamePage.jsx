@@ -1,3 +1,4 @@
+import React from "react";
 import GameBoard from "../components/GameBoard/GameBoard";
 import GameDetails from "../components/GameDetails/GameDetails";
 import useGameBoardController from "../controllers/useGameBoardController";

@@ -1,3 +1,4 @@
+import React from "react";
 import useHomePageController from "../controllers/useHomePageController";
 import "./homePage.css";
 

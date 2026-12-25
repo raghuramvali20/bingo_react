@@ -1,3 +1,4 @@
+import React from "react";
 import useOpponentFinderController from "../controllers/useOpponentFinderController";
 import "./gameStarterPage.css";
 

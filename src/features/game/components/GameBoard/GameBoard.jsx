@@ -1,3 +1,4 @@
+import React from "react";
 import Cell from "./Cell";
 import BoardLines from "./BoardLines";
 import MatchResultAlert from "./MatchResultAlert";
@@ -9,7 +10,7 @@ const GameBoard = ({
   alertMessage,
   alertVisible,
   timer,
-  onCellClick,
+  handleCellClick,
   onExit,
 }) => (
   <>
@@ -20,7 +21,7 @@ const GameBoard = ({
             key={index}
             number={cell.value}
             clicked={cell.isClicked}
-            onClick={() => onCellClick(index, cell.value)}
+            onClick={() => handleCellClick(index, cell.value)}
           />
         ))}
       <BoardLines activeLineIds={activeLineIds} />
