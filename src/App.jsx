@@ -8,6 +8,7 @@ import FriendRoomGenerator from './features/matchmaking/screens/FriendRoomGenera
 import { GameProvider } from './shared/contexts/GameContext';
 import { SocketProvider } from './shared/contexts/SocketContext';
 import { PlayerProvider } from './shared/contexts/PlayerContext';
+import LoginPage from './features/auth/screens/login/LoginPage';
 
 const App = () => {
   return (
@@ -17,6 +18,8 @@ const App = () => {
           <Routes>
              <Route path="/" element={<HomePage />} />
              
+             <Route path='/login' element={<LoginPage/>} />
+
             <Route path="/game" element={ 
                <SocketProvider>
                   <PlayerProvider>

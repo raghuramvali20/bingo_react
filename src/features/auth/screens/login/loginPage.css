@@ -1,0 +1,98 @@
+.login-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  height: auto;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background: #f3f5f7;
+  color: #202833;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.login-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px;
+  border: 1px solid #e1e5e9;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgb(25 39 52 / 8%);
+}
+
+.login-card h1 {
+  margin-bottom: 8px;
+  font-size: 1.65rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.login-intro {
+  margin-bottom: 24px;
+  color: #5d6875;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-card .field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.login-card label {
+  color: #303b47;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.login-card input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.login-card input:focus-visible {
+  border-color: #315d8a;
+  outline: 3px solid rgb(49 93 138 / 18%);
+  outline-offset: 1px;
+}
+
+.login-card button {
+  min-height: 44px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: #294f75;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: background-color 140ms ease;
+}
+
+.login-card button:hover {
+  background: #203f5e;
+}
+
+.login-card button:focus-visible {
+  outline: 3px solid rgb(49 93 138 / 30%);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 24px;
+  }
+}
