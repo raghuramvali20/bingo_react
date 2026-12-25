@@ -1,13 +1,13 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import './App.css';
-import GamePage from './Pages/GamePage/GamePage';
-import HomePage from './Pages/HomePage/HomePage';
-import OpponentFinder from './Pages/gameStarterPage/OpponentFinder';
-import FriendRoomGenerator from './Pages/gameStarterPage/FriendRoomGenaretor';
-import { GameProvider } from './contexts/GameContext';
-import { SocketProvider } from './contexts/SocketContext';
-import { PlayerProvider } from './contexts/PlayerContext';
+import './styles/global.css';
+import GamePage from './features/game/screens/GamePage';
+import HomePage from './features/home/screens/HomePage';
+import OpponentFinder from './features/matchmaking/screens/OpponentFinder';
+import FriendRoomGenerator from './features/matchmaking/screens/FriendRoomGenerator';
+import { GameProvider } from './shared/contexts/GameContext';
+import { SocketProvider } from './shared/contexts/SocketContext';
+import { PlayerProvider } from './shared/contexts/PlayerContext';
 
 const App = () => {
   return (

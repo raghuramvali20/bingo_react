@@ -1,0 +1,149 @@
+#gameBoard {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  border-radius: 10px;
+  border: solid 5px rgb(30, 30, 110);
+  background-color: #fff;
+  width: 40dvh;
+  height: 40dvh;
+  padding: 1px;
+}
+.cell {
+  width: auto;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 1.2em;
+  border-radius: 5px;
+  user-select: none;
+}
+
+.un-clicked {
+  background-color: rgb(75, 75, 255);
+}
+.clicked {
+  background-color: rgb(255, 75, 75);
+  animation: popup 3s linear;
+}
+@keyframes popup {
+  0% {
+    background-color: red;
+    scale: 1.2;
+  }
+  2% {
+    background-color: red;
+    scale: 1;
+  }
+  100% {
+    scale: 1;
+    background-color: rgb(255, 75, 75);
+  }
+}
+
+#linesBoard,
+#crossLinesBoard,
+#horizontalLinesBoard,
+#verticalLinesBoard {
+  width: 40dvh;
+  height: 40dvh;
+  position: absolute;
+  pointer-events: none;
+}
+#crossLinesBoard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.v-line {
+  width: 40px;
+  height: 95%;
+  border-radius: 20px;
+  background-color: #ffffff87;
+  position: absolute;
+  top: 2%;
+}
+.h-line {
+  width: 95%;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #ffffff87;
+  position: absolute;
+  left: 2%;
+}
+.c-line {
+  width: 125%;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #ffffff87;
+  position: absolute;
+}
+#cro-1 {
+  transform: rotate(45deg);
+}
+#cro-2 {
+  transform: rotate(-45deg);
+}
+#alertMessage {
+  width: 50dvh;
+  height: 30dvh;
+  background-color: rgb(75, 75, 255);
+  border-radius: 10px;
+  position: absolute;
+  border: solid 1px #000;
+  box-shadow: 0 0 5px #000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  color: #fff;
+  font-size: 16px;
+}
+#alertMessage.visible {
+  display: flex;
+}
+#alertMessage > button {
+  padding: 20px 50px;
+  background-color: rgb(208, 203, 255);
+  border: solid 1px #000;
+  border-radius: 5px;
+  box-shadow: 0 0 5px #000;
+  color: #000;
+}
+#alertMessage > button:active {
+  background-color: #fff;
+}
+
+@media screen and (max-width: 550px) {
+  #gameBoard {
+    width: 35dvh;
+    height: 35dvh;
+    min-height: 250px;
+    min-width: 250px;
+  }
+  #alertMessage {
+    width: 40dvh;
+    height: 20dvh;
+  }
+  #alertMessage > button {
+    padding: 10px 30px;
+  }
+  .v-line {
+    width: 35px;
+  }
+  .c-line {
+    height: 35px;
+  }
+  .h-line {
+    height: 35px;
+  }
+  #linesBoard,
+  #crossLinesBoard,
+  #horizontalLinesBoard,
+  #verticalLinesBoard {
+    width: 35dvh;
+    height: 35dvh;
+  }
+}
