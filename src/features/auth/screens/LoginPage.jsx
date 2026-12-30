@@ -1,17 +1,18 @@
-import React, { useState } from 'react'
-import "./loginPage.css"
-import useLoginController from '../../controllers/useLoginController';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import '../styles/auth.css';
+import useLoginController from '../controllers/useLoginController';
 
 const LoginPage = () => {
-    const {handleSubmit, handleEmailChange, handlePasswordChange} =  useLoginController();
+    const {handleSubmit, handleEmailChange, handlePasswordChange, message} =  useLoginController();
 
    
 
   return (
-    <div className="page needToBeCentered login-page">
-      <section className="card login-card" aria-labelledby="login-heading">
+    <div className="page needToBeCentered auth-page">
+      <section className="card auth-card" aria-labelledby="login-heading">
         <h1 id="login-heading">Sign in</h1>
-        <p className="login-intro">Enter your account details to continue.</p>
+        <p className="auth-intro">Enter your account details to continue.</p>
         <form onSubmit={handleSubmit}>
           <div className="field">
             <label htmlFor="email_field">Email address</label>
@@ -27,7 +28,11 @@ const LoginPage = () => {
             />
           </div>
           <button type="submit">Sign in</button>
+        {message && <span className="auth-message">{message}</span>}
         </form>
+        <p className="auth-switch">
+          New to Bingo? <Link to="/signup">Create an account</Link>
+        </p>
       </section>
     </div>
   )

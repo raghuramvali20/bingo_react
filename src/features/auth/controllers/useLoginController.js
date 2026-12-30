@@ -1,12 +1,22 @@
-import { useState } from "react";
+import { use, useEffect, useState } from "react";
+import loginService from "../services/loginServiece";
+import { useNavigate } from "react-router-dom";
 
 const useLoginController = () => {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [message,setMessage] = useState("");
+    const navigate = useNavigate()
 
-    const handleLogin = () => {
+    const handleLogin = async () => {
         console.log(email, password)
+        let data = await loginService(email,password)
+        setMessage((prev)=>data.message);
+        if(data.success){
+            window.localStorage.setItem("token", data.token);
+            navigate("/");
+        }
     }
 
     const handleSubmit =  (e) => {
@@ -21,7 +31,7 @@ const useLoginController = () => {
         setPassword(() => e.target.value);
     }
 
-    return {handleSubmit, handleEmailChange, handlePasswordChange};
+    return {handleSubmit, handleEmailChange, handlePasswordChange, message};
 }
 
 export default useLoginController;

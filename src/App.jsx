@@ -8,17 +8,20 @@ import FriendRoomGenerator from './features/matchmaking/screens/FriendRoomGenera
 import { GameProvider } from './shared/contexts/GameContext';
 import { SocketProvider } from './shared/contexts/SocketContext';
 import { PlayerProvider } from './shared/contexts/PlayerContext';
-import LoginPage from './features/auth/screens/login/LoginPage';
+import LoginPage from './features/auth/screens/LoginPage';
+import SignUpPage from './features/auth/screens/SignUpPage';
 
 const App = () => {
   return (
     <BrowserRouter>
       <GameProvider>
-        
+
           <Routes>
-             <Route path="/" element={<HomePage />} />
-             
-             <Route path='/login' element={<LoginPage/>} />
+            <Route path='/login' element={<LoginPage/>} />
+            <Route path='/signup' element={<SignUpPage/>} />
+
+            <Route path="/" element={<HomePage />} />
+
 
             <Route path="/game" element={ 
                <SocketProvider>
