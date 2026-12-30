@@ -15,6 +15,7 @@ const useLoginController = () => {
         setMessage((prev)=>data.message);
         if(data.success){
             window.localStorage.setItem("token", data.token);
+            window.localStorage.setItem("user", JSON.stringify(data.user));
             navigate("/");
         }
     }

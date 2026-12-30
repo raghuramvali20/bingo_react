@@ -23,6 +23,7 @@ const useSignUpController = () => {
       if (data.token) {
         window.localStorage.setItem('token', data.token);
       }
+        window.localStorage.setItem("user", JSON.stringify(data.user));
       navigate('/');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Unable to create account.');
