@@ -10,6 +10,7 @@ import { SocketProvider } from './shared/contexts/SocketContext';
 import { PlayerProvider } from './shared/contexts/PlayerContext';
 import LoginPage from './features/auth/screens/LoginPage';
 import SignUpPage from './features/auth/screens/SignUpPage';
+import ProfilePage from './features/profile/screens/ProfilePage';
 
 const App = () => {
   return (
@@ -19,6 +20,7 @@ const App = () => {
           <Routes>
             <Route path='/login' element={<LoginPage/>} />
             <Route path='/signup' element={<SignUpPage/>} />
+            <Route path="/profile" element={<ProfilePage />} />
 
             <Route path="/" element={<HomePage />} />
 
