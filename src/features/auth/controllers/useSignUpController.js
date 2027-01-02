@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import signUpService from '../services/signUpService';
+import { useProfile } from '../../../shared/contexts/ProfileContext';
 
 const useSignUpController = () => {
   const [displayName, setDisplayName] = useState('');
@@ -8,6 +9,7 @@ const useSignUpController = () => {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const navigate = useNavigate();
+  const { setProfile } = useProfile();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -23,7 +25,7 @@ const useSignUpController = () => {
       if (data.token) {
         window.localStorage.setItem('token', data.token);
       }
-        window.localStorage.setItem("user", JSON.stringify(data.user));
+      setProfile(data.user);
       navigate('/');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Unable to create account.');

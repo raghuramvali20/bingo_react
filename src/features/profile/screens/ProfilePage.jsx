@@ -27,7 +27,7 @@ const getInitials = (displayName) => (
 );
 
 const ProfilePage = () => {
-  const { profile, error } = useProfileController();
+  const { profile, error, storageError } = useProfileController();
   const displayName = profile?.displayName || 'Bingo player';
 
   return (
@@ -46,6 +46,9 @@ const ProfilePage = () => {
         <p className="profile-eyebrow">ACCOUNT</p>
         <h1>Your profile</h1>
 
+        {storageError && (
+          <div className="profile-notice" role="status">{storageError}</div>
+        )}
         {error ? (
           <div className="profile-error" role="alert">{error}</div>
         ) : !profile ? (

@@ -1,4 +1,5 @@
 import { io } from "socket.io-client";
+import { BACKEND_URL } from "../config/config";
 
 export const createSocket = () => {
   let playerId = null;
@@ -7,7 +8,7 @@ export const createSocket = () => {
     playerId = details?.playerId;
   } catch {}
 
-  return io("http://localhost:3000", {
+  return io(BACKEND_URL, {
     transports: ["websocket"],
     reconnection: true,
     query: { playerId },

@@ -1,22 +1,7 @@
-import { useEffect } from "react";
+import { post } from "../../../shared/apis/api";
 
 const loginService = async (email, password) => {
-    try{
-        const response = await fetch("http://localhost:3000/api/v1/auth/login", {
-            method: "POST",
-            headers: {
-                'Content-Type': "application/json"
-            },
-            body: JSON.stringify({
-                email,
-                password
-            })
-        });
-        const data = await response.json();
-        return data;
-    }catch (e){
-        throw new Error(data.message || `Sign in failed (${response.status}).`);
-    }
-}
+  return post("/v1/auth/login", { email, password });
+};
 
 export default loginService;

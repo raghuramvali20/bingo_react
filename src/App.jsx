@@ -11,11 +11,13 @@ import { PlayerProvider } from './shared/contexts/PlayerContext';
 import LoginPage from './features/auth/screens/LoginPage';
 import SignUpPage from './features/auth/screens/SignUpPage';
 import ProfilePage from './features/profile/screens/ProfilePage';
+import { ProfileProvider } from './shared/contexts/ProfileContext';
 
 const App = () => {
   return (
     <BrowserRouter>
-      <GameProvider>
+      <ProfileProvider>
+        <GameProvider>
 
           <Routes>
             <Route path='/login' element={<LoginPage/>} />
@@ -48,7 +50,8 @@ const App = () => {
           
           </Routes>
        
-      </GameProvider>
+        </GameProvider>
+      </ProfileProvider>
     </BrowserRouter>
   );
 }

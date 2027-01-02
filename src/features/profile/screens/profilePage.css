@@ -359,6 +359,17 @@
   line-height: 1.5;
 }
 
+.profile-notice {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid #ead9ae;
+  border-radius: 10px;
+  background: #fff9e9;
+  color: #725316;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 .profile-page a:focus-visible {
   border-radius: 3px;
   outline: 3px solid #8881ed;
